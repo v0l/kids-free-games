@@ -9,9 +9,9 @@ rect 2.7 0.1 at=0,0.54
 side_l: extrude 0.6
 rect 2.7 0.1 at=0,-0.54
 side_r: extrude 0.6
-rect 0.1 1.1 at=1.3,0
+rect 0.1 0.98 at=1.3,0
 end_l: extrude 0.6
-rect 0.1 1.1 at=-1.3,0
+rect 0.1 0.98 at=-1.3,0
 end_r: extrude 0.6
 color #ffc832
 body trim
