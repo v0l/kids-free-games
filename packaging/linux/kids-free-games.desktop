@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Learn and Play Kids Games
+Comment=Ad-free games for kids
+Exec=kids-free-games
+Icon=kids-free-games
+Terminal=false
+Categories=Game;KidsGame;

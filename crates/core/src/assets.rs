@@ -12,6 +12,7 @@ mod native {
         {
             out.push(dir.join("assets"));
             out.push(dir.join("../Resources/assets"));
+            out.push(dir.join("../share/kids-free-games/assets"));
             out.push(dir);
         }
         out.push(PathBuf::from("assets"));

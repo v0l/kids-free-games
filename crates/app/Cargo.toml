@@ -49,6 +49,19 @@ bevy = { version = "0.20", default-features = false, features = [
 [target.'cfg(all(unix, not(target_os = "android"), not(target_os = "ios"), not(target_os = "macos")))'.dependencies]
 bevy = { version = "0.20", default-features = false, features = ["x11", "wayland"] }
 
+[package.metadata.deb]
+name = "kids-free-games"
+section = "games"
+extended-description = "Ad-free versions of popular free mobile games in one app, for children. No ads, purchases or tracking."
+depends = "$auto, libvulkan1, libxkbcommon0, libx11-6, libxcursor1, libxrandr2, libxi6"
+assets = [
+  ["target/release/kids_games", "usr/bin/kids-free-games", "755"],
+  ["../../assets/**/*", "usr/share/kids-free-games/assets/", "644"],
+  ["../../packaging/linux/kids-free-games.desktop", "usr/share/applications/", "644"],
+  ["../../packaging/linux/kids-free-games.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+  ["../../README.md", "usr/share/doc/kids-free-games/README.md", "644"],
+]
+
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 gcad-bevy = { git = "https://github.com/v0l/gcad-engines", rev = "6098862ee2f7825444825b641fce9ddc0eacf826", default-features = false, features = ["parallel"] }
 
