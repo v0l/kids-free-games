@@ -51,6 +51,9 @@ jobs:
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             archive: tar.gz
+          - os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            archive: tar.gz
           - os: macos-15
             target: aarch64-apple-darwin
             archive: tar.gz
@@ -92,6 +95,9 @@ jobs:
             cp "${bin_dir}/kids_games" "dist/${name}/"
           fi
           cp README.md LICENSE "dist/${name}/"
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            cp packaging/linux/kids-free-games.desktop packaging/linux/kids-free-games.png "dist/${name}/"
+          fi
           cp -R assets "dist/${name}/assets"
           cd dist
           if [ "${{ matrix.archive }}" = "zip" ]; then
@@ -100,6 +106,17 @@ jobs:
             tar czf "${name}.tar.gz" "${name}"
           fi
           rm -rf "${name}"
+
+      - name: Build .deb
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          cargo install cargo-deb --locked
+          cargo deb -p kids_games \
+            --target ${{ matrix.target }} \
+            --no-build \
+            --deb-version "${TAG#v}" \
+            --output "dist/kids-free-games-${TAG}-${{ matrix.target }}.deb"
 
       - name: Build .dmg
         if: runner.os == 'macOS'
@@ -307,3 +324,20 @@ jobs:
           name: ${{ env.TAG }}
           body_path: notes.md
           files: dist/*
+
+      - uses: v0l/apt-publish@v1
+        if: ${{ !contains(env.TAG, '-rc') }}
+        with:
+          project: kids-free-games
+          debs: dist/*.deb
+          user: ${{ secrets.APT_API_USER }}
+          password: ${{ secrets.APT_API_PASSWORD }}
+
+      - uses: v0l/aur-publish@v1
+        if: ${{ !contains(env.TAG, '-rc') }}
+        with:
+          package: kids-free-games-bin
+          template: packaging/aur/PKGBUILD.in
+          x86_64-url: https://github.com/${{ github.repository }}/releases/download/${{ env.TAG }}/kids_games-${{ env.TAG }}-x86_64-unknown-linux-gnu.tar.gz
+          aarch64-url: https://github.com/${{ github.repository }}/releases/download/${{ env.TAG }}/kids_games-${{ env.TAG }}-aarch64-unknown-linux-gnu.tar.gz
+          ssh-key: ${{ secrets.AUR_SSH_KEY }}
