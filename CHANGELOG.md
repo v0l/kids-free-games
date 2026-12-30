@@ -6,6 +6,25 @@ All notable changes to Learn and Play Kids Games are listed here. The format fol
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-30
+
+### Added
+
+- Five learning games: Number Bonds, Share the Treats, Pattern Path, Phonics Pop and Word Builder, with spoken prompts and sounds for young players.
+- Two puzzle games: Jigsaw and Sliding Tiles.
+- Linux downloads now include a `.deb` package and an ARM64 (aarch64) tarball.
+
+### Changed
+
+- The menu lists the learning games first and shows three columns of tiles on phones.
+- In Snake Clash a shield now protects only the snake that has it: a bigger shielded snake can still cut or eat an unshielded smaller one.
+- The computer snakes in Snake Clash and Paper Land have newly trained brains.
+
+### Fixed
+
+- Desktop downloads ship the game's art, sound and models beside the program.
+- The try again popup in Garden no longer covers the flower bed, and it holds still.
+
 ## [0.1.5] - 2026-11-17
 
 ### Added

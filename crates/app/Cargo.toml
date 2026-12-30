@@ -18,7 +18,7 @@ glam.workspace = true
 image = { version = "0.25", default-features = false }
 serde_json = "1"
 serde = { version = "1", features = ["derive"] }
-gcad-bevy = { git = "https://github.com/v0l/gcad-engines", rev = "6098862ee2f7825444825b641fce9ddc0eacf826", default-features = false }
+gcad-bevy = { git = "https://github.com/v0l/gcad-engines", rev = "96e9ed3b715df317cab3310614fa448a72a079de", default-features = false }
 cpal = "0.17"
 bevy = { version = "0.20", default-features = false, features = [
   "std",
@@ -63,7 +63,7 @@ assets = [
 ]
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-gcad-bevy = { git = "https://github.com/v0l/gcad-engines", rev = "6098862ee2f7825444825b641fce9ddc0eacf826", default-features = false, features = ["parallel"] }
+gcad-bevy = { git = "https://github.com/v0l/gcad-engines", rev = "96e9ed3b715df317cab3310614fa448a72a079de", default-features = false, features = ["parallel"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 bevy = { version = "0.20", default-features = false, features = ["android-game-activity"] }
@@ -73,7 +73,7 @@ jni = "0.21"
 objc2 = "0.6"
 
 [dev-dependencies]
-gcad2glb = { git = "https://github.com/v0l/gcad", rev = "df083cdf6585b3a462d1b673157b254ef2a631dc", default-features = false }
+gcad2glb = { git = "https://github.com/v0l/gcad", rev = "5b3cf50b4206aec9330711afa70faf0b8e6af11d", default-features = false }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 bevy = { version = "0.20", default-features = false, features = ["webgl2", "web"] }

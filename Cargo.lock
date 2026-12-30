@@ -2801,7 +2801,7 @@ dependencies = [
 [[package]]
 name = "gcad-bevy"
 version = "0.1.0"
-source = "git+https://github.com/v0l/gcad-engines?rev=6098862ee2f7825444825b641fce9ddc0eacf826#6098862ee2f7825444825b641fce9ddc0eacf826"
+source = "git+https://github.com/v0l/gcad-engines?rev=96e9ed3b715df317cab3310614fa448a72a079de#96e9ed3b715df317cab3310614fa448a72a079de"
 dependencies = [
  "bevy",
  "bitcode",
@@ -2811,8 +2811,8 @@ dependencies = [
 
 [[package]]
 name = "gcad-mesh"
-version = "0.6.1"
-source = "git+https://github.com/v0l/gcad?rev=df083cdf6585b3a462d1b673157b254ef2a631dc#df083cdf6585b3a462d1b673157b254ef2a631dc"
+version = "0.8.0"
+source = "git+https://github.com/v0l/gcad?rev=5b3cf50b4206aec9330711afa70faf0b8e6af11d#5b3cf50b4206aec9330711afa70faf0b8e6af11d"
 dependencies = [
  "anyhow",
  "gcad-parse",
@@ -2823,21 +2823,21 @@ dependencies = [
 
 [[package]]
 name = "gcad-parse"
-version = "0.6.1"
-source = "git+https://github.com/v0l/gcad?rev=df083cdf6585b3a462d1b673157b254ef2a631dc#df083cdf6585b3a462d1b673157b254ef2a631dc"
+version = "0.8.0"
+source = "git+https://github.com/v0l/gcad?rev=5b3cf50b4206aec9330711afa70faf0b8e6af11d#5b3cf50b4206aec9330711afa70faf0b8e6af11d"
 dependencies = [
  "anyhow",
 ]
 
 [[package]]
 name = "gcad-version"
-version = "0.6.1"
-source = "git+https://github.com/v0l/gcad?rev=df083cdf6585b3a462d1b673157b254ef2a631dc#df083cdf6585b3a462d1b673157b254ef2a631dc"
+version = "0.8.0"
+source = "git+https://github.com/v0l/gcad?rev=5b3cf50b4206aec9330711afa70faf0b8e6af11d#5b3cf50b4206aec9330711afa70faf0b8e6af11d"
 
 [[package]]
 name = "gcad2glb"
-version = "0.6.1"
-source = "git+https://github.com/v0l/gcad?rev=df083cdf6585b3a462d1b673157b254ef2a631dc#df083cdf6585b3a462d1b673157b254ef2a631dc"
+version = "0.8.0"
+source = "git+https://github.com/v0l/gcad?rev=5b3cf50b4206aec9330711afa70faf0b8e6af11d#5b3cf50b4206aec9330711afa70faf0b8e6af11d"
 dependencies = [
  "gcad-mesh",
  "gcad-version",
@@ -3382,7 +3382,7 @@ dependencies = [
 
 [[package]]
 name = "kg_core"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "fontdue",
  "glam",
@@ -3416,7 +3416,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
 name = "kids_games"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "bevy",
  "cpal",
